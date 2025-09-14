@@ -1,0 +1,103 @@
+.Information-screen {
+    display: flex;
+    width: 100%;
+    min-height: 500px;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    background: #ffff;
+    margin: 0;
+    border-radius: 15px;
+    -webkit-box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+    -moz-box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+}
+.info-title {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 1.25rem;
+}
+.info-subtitle {
+    text-align: center;
+    margin-top: 5px;
+    color: #5e5b5bcc;
+}
+.info-divider {
+  height: 2px;
+  width: 90%;
+  margin: 5px auto;
+  border: 0;
+  background: #e5e5e5;
+}
+.Information-screen-in {
+  display: flex;
+  width: 100%;
+  padding: 5px 15px;
+  gap: 24px;              /* เพิ่มช่องว่างระหว่างคอลัมน์ */
+  align-items: flex-start;
+  margin: auto;
+  flex-wrap: nowrap;
+}
+.Information-screen-in .Information {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+.Information-screen-in .Information p {
+  margin-top: 18px;       /* ลดจาก 25px จะดูแน่นน้อยลง */
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.text-ข้อมูล {
+  font-weight: 600;
+  color: #222;
+}
+.Information-screen-in .img {
+  width: 30%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.Information-screen-in .img .profile-img {
+  width: 200px;
+  height: 200px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: cover;      /* เติมวงกลมให้เต็มโดยไม่บี้รูป */
+}
+.Information-screen-in .img .btn-edit-photo {
+  width: 150px;
+  height: 38px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 7px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+.Information-screen-in .img button:hover {
+    background: #ddd;
+    border: 0.5px solid #ccc;
+}
+.text-ข้อมูล {
+    color: #fa2c99;
+}
+.but-setting-profile {
+    text-align: center;
+    justify-content: center;
+    margin: 15px auto;
+    width: 200px;
+    height: 35px;
+    border: 0.5px solid #fa2c99;
+    border-radius: 5px;
+    font-size: 1.05rem;
+    color: #fa2c99;
+    background: transparent;
+}
+.but-setting-profile:hover {
+    border: 0.5px solid #ffff;
+    color: #ffff;
+    background: red;
+}

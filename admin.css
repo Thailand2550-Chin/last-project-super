@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+body {
+    background: #fef6f5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* ให้เต็มหน้าจอแนวตั้ง */
+}
+.main-upper {
+    display: flex;
+    justify-content: center; /* จัดให้อยู่ตรงกลางแนวนอน */
+    align-items: center;     /* จัดให้อยู่ตรงกลางแนวตั้ง */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background-color: #1E90FF;
+    color: #fff;
+    display: flex;
+    text-align: center;
+    padding-left: 20px;
+    z-index: 1000;
+    text-align: center;
+    font-size: 1.45rem;
+}
+.main-upper h1 {
+    text-align: center;
+}
+.container {
+    display: flex;
+    margin-top: 55px; /* เว้นให้ header */
+    height: calc(100vh - 55px); /* เต็มความสูงหน้าจอ ลบ header */
+}
+.container .main-meun {
+    width: 16%;
+    min-width: 150px;
+    height: 100%;
+    padding: 7px;
+    background: #222d32;
+    color: #b8c7ce;
+    font-family: "Sarabun", sans-serif;
+    font-size: 1.08rem;
+}
+.container .main-meun img {
+    width: 75px;
+    height: 75px;
+    background-color: white;
+    border: 0.5px solid black;
+    border-radius: 100%;
+    object-fit: cover;
+}
+.container .main-meun .but-meun {
+    width: 100%;
+    height: 40px;
+    background: transparent;
+    border: 0px;
+    color: #b8c7ce;
+    font-size: 1.08rem;
+    font-family: "Sarabun", sans-serif;
+}
+.container .main-meun .but-meun:hover {
+    color: white;
+    border: 0.5px solid white;
+}
+.container .main-meun .but-signout {
+    margin-top: 20px;
+    width: 100%;
+    height: 40px;
+    background: transparent;
+    border: 0px;
+    color: #b8c7ce;
+    font-size: 1.08rem;
+    font-family: "Sarabun", sans-serif;
+}
+.container .main-meun .but-signout:hover {
+    color: red;
+    border: 0.5px solid red;
+    background: #ffff;
+}
+.screen-container {
+    padding: 15px;
+}
+/* ===== ปุ่มไอคอนใน header (เริ่มซ่อนไว้) ===== */
+.admin-menu-toggle{
+  display:none;
+  margin-left:auto;
+  margin-right:12px;
+  border:0; background:transparent; color:#fff; cursor:pointer;
+  width:40px; height:40px; border-radius:8px;
+  display:none; align-items:center; justify-content:center;
+  transition:background .2s ease, transform .15s ease;
+}
+.admin-menu-toggle i{ font-size:20px; line-height:1; }
+.admin-menu-toggle:hover{ background:rgba(255,255,255,.16); }
+.admin-menu-toggle:active{ transform:scale(.96); }
+.admin-menu-toggle:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+/* ===== Drawer ===== */
+.admin-drawer{
+  position:fixed; inset:0; z-index:2000;
+  pointer-events:none;
+}
+.admin-drawer-overlay{
+  position:absolute; inset:0; background:rgba(0,0,0,.28);
+  opacity:0; transition:opacity .25s ease;
+}
+.admin-drawer-panel{
+  position:absolute; top:0; left:0; height:100%;
+  width:min(86vw, 320px);
+  background:#222d32; color:#b8c7ce;
+  box-shadow:2px 0 28px rgba(0,0,0,.2);
+  transform:translateX(-100%); transition:transform .28s ease;
+  display:flex; flex-direction:column;
+}
+.admin-drawer-head{
+  display:flex; align-items:center; gap:8px;
+  padding:14px 12px; background:#1E90FF; color:#fff;
+}
+.admin-drawer-close{
+  margin-left:auto; border:0; background:transparent; color:#fff; cursor:pointer;
+  font-size:26px; line-height:1; width:36px; height:36px; border-radius:6px;
+}
+.admin-drawer-close:hover{ background:rgba(255,255,255,.16); }
+.admin-drawer-body{
+  padding:10px; overflow:auto;
+}
+
+/* ปุ่มเมนูใน drawer ให้หน้าตาใกล้เคียง sidebar เดิม */
+.admin-drawer-body .but-meun,
+.admin-drawer-body .but-signout{
+  display:block; width:100%; text-align:left;
+  padding:10px 12px; margin:3px 0;
+  background:transparent; border:1px solid transparent; color:#b8c7ce; cursor:pointer;
+  border-radius:8px; font-family:"Sarabun", sans-serif; font-size:1.05rem;
+}
+.admin-drawer-body .but-meun:hover{ color:#fff; border-color:#ffffff55; }
+.admin-drawer-body .but-signout{ color:#b8c7ce; }
+.admin-drawer-body .but-signout:hover{ color:#ff6b6b; border-color:#ff6b6b55; background:transparent; }
+
+/* ===== เปิด Drawer ===== */
+/* จะใส่ class .admin-drawer-open ที่ <body> ด้วย JS */
+body.admin-drawer-open .admin-drawer{ pointer-events:auto; }
+body.admin-drawer-open .admin-drawer-overlay{ opacity:1; }
+body.admin-drawer-open .admin-drawer-panel{ transform:translateX(0); }
+
+/* ===== Responsive breakpoint: ≤1200px ===== */
+@media (max-width:1200px){
+  /* ซ่อน sidebar */
+  .container .main-meun{ display:none; }
+  /* ขยายพื้นที่เนื้อหาเต็มกว้าง */
+  .screen-container{ width:100%; }
+  /* โชว์ปุ่มไอคอนใน header */
+  .admin-menu-toggle{ display:inline-flex; }
+}
+/* ===== Seller Applications: Table & Badge ===== */
+.sa-table-wrap{max-height:70vh;overflow:auto;border:1px solid #eee;border-radius:12px;background:#fff}
+.sa-table{width:100%;border-collapse:collapse;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto}
+.sa-table th,.sa-table td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+.sa-table th{position:sticky;top:0;background:#fafafa;font-weight:700;text-align:left;z-index:1}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.pending{background:#fff3cd;color:#7a5a00}
+.badge.approved{background:#e7f7ed;color:#136c3c}
+.badge.rejected{background:#fde2e1;color:#8b1c13}
+.sa-btn{appearance:none;border:1px solid #e6e6e6;background:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font:13px/1.2 system-ui}
+.sa-btn:hover{border-color:#bbb;background:#f9f9f9}
+.sa-btn.approve{border-color:#18a058;color:#0f6c3a}
+.sa-btn.approve:hover{background:#eaf6ef}
+.sa-btn.reject{border-color:#d14343;color:#8b1c13}
+.sa-btn.reject:hover{background:#fdeeee}
+
+/* ตัดคอลัมน์บนจอเล็ก ให้ดูง่ายขึ้น */
+@media (max-width: 1200px){
+  .sa-table th:nth-child(6), .sa-table td:nth-child(6),  /* หมวดสินค้าที่สนใจ */
+  .sa-table th:nth-child(8), .sa-table td:nth-child(8),  /* เลขบัญชี (สรุป) */
+  .sa-table th:nth-child(9), .sa-table td:nth-child(9) { /* เลขบัตร ปชช. (สรุป) */
+    display:none;
+  }
+}
+@media (max-width: 900px){
+  .sa-table th:nth-child(5), .sa-table td:nth-child(5),  /* ประเภทบัญชี */
+  .sa-table th:nth-child(7), .sa-table td:nth-child(7) { /* ธนาคาร */
+    display:none;
+  }
+}
+
+/* ===== Modal ===== */
+.sa-modal{position:fixed;inset:0;display:none;z-index:1200}
+.sa-modal.open{display:block}
+.sa-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sa-dialog{
+  position:relative;margin:6vh auto;max-width:820px;width:calc(100% - 32px);
+  background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.25);
+  padding:18px 18px 22px;overflow:auto;max-height:88vh
+}
+.sa-close{position:absolute;top:8px;right:10px;background:transparent;border:0;font-size:28px;line-height:1;cursor:pointer;color:#555}
+.sa-close:hover{color:#111}
+#saModalTitle{margin:0 0 6px 0;font:600 18px/1.4 system-ui}
+#saModalBody{font:14px/1.55 system-ui}
+.sa-detail{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;padding-top:8px}
+.sa-detail > div b{color:#333}
+.sa-detail hr{grid-column:1/-1;border:0;border-top:1px solid #eee;margin:8px 0}
+@media (max-width:680px){.sa-detail{grid-template-columns:1fr}}
+/* กัน modal ไปซ้อนใต้ header fixed ของ admin (header z-index:1000) */
+.main-upper{z-index:1000}
+.sa-modal{z-index:1200}
+:root{
+  --sa-primary: #1E90FF;   /* ให้กลมกับ header admin */
+  --sa-bg: #ffffff;
+  --sa-surface: #ffffff;
+  --sa-border: #e9eaee;
+  --sa-text: #1f2937;
+  --sa-muted: #6b7280;
+  --sa-muted-bg: #f7f8fb;
+  --sa-accent: #fa2c99;    /* ใช้เล็กน้อย */
+  --sa-success: #16a34a;
+  --sa-danger:  #dc2626;
+  --sa-warning: #f59e0b;
+}
+
+/* กล่องตาราง */
+.sa-table-wrap{
+  background:var(--sa-surface);
+  border:1px solid var(--sa-border);
+  border-radius:14px;
+  overflow:auto;
+  max-height:calc(100vh - 160px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.05);
+}
+
+/* ตาราง */
+.sa-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font: 14px/1.5 "Sarabun", system-ui, -apple-system, "Segoe UI", Roboto;
+  color:var(--sa-text);
+}
+.sa-table thead th{
+  position:sticky; top:0; z-index:1;
+  background:linear-gradient(to bottom,#f9fafb,#f3f4f6);
+  color:#111827;
+  font-weight:700;
+  letter-spacing:.2px;
+  text-align:left;
+  padding:12px 14px;
+  border-bottom:1px solid var(--sa-border);
+}
+.sa-table tbody td{
+  padding:12px 14px;
+  border-bottom:1px solid var(--sa-border);
+  vertical-align:top;
+}
+.sa-table tbody tr:nth-child(odd){
+  background:#fcfdff;
+}
+.sa-table tbody tr:hover{
+  background:#f7fbff;
+}
+
+/* Badge สถานะ */
+.badge{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  border:1px solid transparent;
+}
+.badge.pending{  color:#8a5800; background:#fff7e6; border-color:#fde9c3; }
+.badge.approved{ color:#0f6a37; background:#eaf7ef; border-color:#cfeedd; }
+.badge.rejected{ color:#8b1c13; background:#fdecec; border-color:#f5c8c8; }
+
+.small{ font-size:12.5px; color:var(--sa-muted); }
+
+/* ปุ่มการจัดการ */
+.sa-btn{
+  appearance:none; cursor:pointer;
+  border:1px solid var(--sa-border);
+  background:#fff;
+  color:#111827;
+  padding:7px 12px;
+  border-radius:10px;
+  font: 13px/1 "Sarabun", system-ui;
+  transition: .15s ease;
+  box-shadow: 0 1px 0 rgba(0,0,0,.03);
+}
+.sa-btn + .sa-btn{ margin-left:6px; }
+.sa-btn:hover{ transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+.sa-btn.view{  border-color:#c7d2fe; color:#1e40af; background:#eef2ff; }
+.sa-btn.view:hover{ background:#e0e7ff; }
+.sa-btn.approve{ border-color:#bbf7d0; color:#166534; background:#ecfdf5; }
+.sa-btn.approve:hover{ background:#dcfce7; }
+.sa-btn.reject{  border-color:#fecaca; color:#991b1b; background:#fef2f2; }
+.sa-btn.reject:hover{ background:#fee2e2; }
+
+/* ทำให้คอลัมน์บางคอลัมน์แคบลง/ไม่หักบรรทัดยาว ๆ */
+.sa-table td:nth-child(1),
+.sa-table td:nth-child(3),
+.sa-table td:nth-child(4),
+.sa-table td:nth-child(10){
+  white-space:nowrap;
+}
+
+/* Responsive: ค่อย ๆ ตัดคอลัมน์ที่ไม่ critical */
+@media (max-width: 1400px){
+  .sa-table th:nth-child(6), .sa-table td:nth-child(6){ display:none; } /* หมวดสินค้าที่สนใจ */
+}
+@media (max-width: 1100px){
+  .sa-table th:nth-child(7), .sa-table td:nth-child(7){ display:none; } /* ธนาคาร */
+}
+@media (max-width: 980px){
+  .sa-table th:nth-child(5), .sa-table td:nth-child(5){ display:none; } /* ประเภทบัญชี */
+}
+@media (max-width: 860px){
+  .sa-table th:nth-child(8), .sa-table td:nth-child(8){ display:none; } /* เลขบัญชี (สรุป) */
+  .sa-table th:nth-child(9), .sa-table td:nth-child(9){ display:none; } /* เลขบัตร ปชช. (สรุป) */
+}
+
+/* =============== Modal (รายละเอียดเพิ่มเติม) =============== */
+.sa-modal{ position:fixed; inset:0; display:none; z-index:1200; }
+.sa-modal.open{ display:block; }
+.sa-backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.45); }
+.sa-dialog{
+  position:relative; margin:6vh auto; max-width:900px; width:calc(100% - 32px);
+  background:#fff; border-radius:16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+  overflow:auto; max-height:88vh;
+  padding:18px 18px 22px;
+  border:1px solid var(--sa-border);
+}
+.sa-close{
+  position:absolute; top:10px; right:12px;
+  width:36px; height:36px; border-radius:10px;
+  display:inline-grid; place-items:center;
+  background:#fff; border:1px solid var(--sa-border);
+  font-size:22px; line-height:1; color:#374151; cursor:pointer;
+  transition:.15s ease;
+}
+.sa-close:hover{ transform:scale(1.06); background:#f9fafb; }
+
+#saModalTitle{
+  margin:0 0 8px; font: 700 18px/1.4 "Sarabun", system-ui;
+  color:#0f172a;
+  display:flex; align-items:center; gap:10px;
+}
+#saModalTitle::before{
+  content:""; width:8px; height:22px; border-radius:4px; background:var(--sa-primary);
+}
+
+#saModalBody{ font: 14px/1.6 "Sarabun", system-ui; color:#111827; }
+
+/* โครงรายละเอียดแบบการ์ด / สองคอลัมน์ */
+.sa-detail{
+  display:grid; grid-template-columns: 1fr 1fr; gap:14px 18px; margin-top:8px;
+}
+.sa-detail .sa-section{
+  grid-column:1/-1; background:var(--sa-muted-bg);
+  border:1px dashed var(--sa-border);
+  border-radius:12px; padding:10px 12px; color:#111827;
+}
+.sa-detail .field{
+  display:flex; gap:8px;
+}
+.sa-detail .field b{
+  min-width:180px; color:#374151; font-weight:600;
+}
+.sa-detail hr{
+  grid-column:1/-1; border:0; border-top:1px solid var(--sa-border); margin:6px 0;
+}
+
+@media (max-width: 700px){
+  .sa-detail{ grid-template-columns: 1fr; }
+  .sa-detail .field b{ min-width:130px; }
+}
+
+/* ปรับสีกับธีมรวม */
+.screen-container h2,
+.screen-container h3{
+  font-family:"Sarabun", system-ui;
+  color:#0f172a;
+}
+
+/* Scrollbar (เฉพาะ Chrome/Edge) ให้เนียนขึ้นนิด */
+.sa-table-wrap::-webkit-scrollbar,
+.sa-dialog::-webkit-scrollbar{ width:10px; height:10px; }
+.sa-table-wrap::-webkit-scrollbar-thumb,
+.sa-dialog::-webkit-scrollbar-thumb{
+  background:#cfd8e3; border-radius:8px; border:2px solid #f3f4f6;
+}
+.sa-table-wrap::-webkit-scrollbar-track,
+.sa-dialog::-webkit-scrollbar-track{ background:#f3f4f6; }

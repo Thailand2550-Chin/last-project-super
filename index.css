@@ -1,0 +1,613 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    background: #fef6f5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   2. ส่วนหัว (Header) และเมนูนำทาง
+   ========================================= */
+
+header {
+    width: 100%;
+    height: 110px;
+    min-height: 100px;
+    background: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.maincontainer {
+    max-width: 100vw;
+    height: 100%;
+    background: #fa2c99;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 50px;
+}
+
+.main-meun {
+    display: flex;
+    align-items: center;
+    margin: auto;
+    gap: 40px;
+}
+
+/* --- ส่วนไอคอนเมนู (มีการรวมโค้ดที่อยู่แยกกัน) --- */
+.icon-meun {
+    display: flex;
+    align-items: center;
+    gap: 20%; /* property 'gap' ถูกเขียนทับในโค้ดเดิม จึงใช้ค่าสุดท้าย */
+    font-size: 1.5rem;
+    color: #ffff;
+}
+
+.icon-meun p {
+    margin: 0;
+    cursor: pointer;
+}
+
+.icon-but:hover {
+    color: #4cbb17;
+    font-size: 1.55rem;
+}
+
+/* --- ส่วนรูปโปรไฟล์ (มีการรวมโค้ดที่อยู่แยกกัน) --- */
+.profile-img {
+    width: 75px; /* property 'width' ถูกเขียนทับ จึงใช้ค่าสุดท้าย */
+    height: 75px; /* property 'height' ถูกเขียนทับ จึงใช้ค่าสุดท้าย */
+    background: #ffff;
+    border: 0.25px solid black;
+    object-fit: cover;
+    border-radius: 100%; /* property 'border-radius' ถูกเพิ่มเข้ามาทีหลัง */
+}
+
+/* --- ส่วนกล่องค้นหา (รวม .ค้นหา และ .ค้นหา2 ที่ซ้ำกัน) --- */
+.ค้นหา, .ค้นหา2 {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    overflow: hidden;
+}
+
+.ช่อง-ค้นหา {
+    border: none;
+    width: 550px;
+    height: 45px;
+    font-size: 1.25rem;
+    padding: 7px;
+    outline: none;
+}
+
+.ช่อง-ค้นหา:hover {
+    border: 0.25px solid #4cbb17;
+}
+
+.ค้นหา button,
+.ค้นหา2 button {
+    width: 45px;
+    height: 45px;
+    background: #fe8e00;
+    border: 0px;
+    color: #ffff;
+}
+
+.ค้นหา button:hover,
+.ค้นหา2 button:hover {
+    border: 0.25px solid #4cbb17;
+    background-color: white;
+    color: #4cbb17;
+}
+
+/* =========================================
+   3. ส่วนเนื้อหาหลัก (Main Content)
+   ========================================= */
+
+nav.container {
+    flex: 1;
+    width: 100%;
+    max-width: 1290px;
+    margin: 110px auto 0 auto;
+}
+
+/* --- ส่วนสไลด์โฆษณาหลัก --- */
+.main-ads {
+    width: 1290px;
+    height: 430px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel {
+    width: 100%;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    width: 500%;
+    animation: slide 55s infinite;
+}
+
+.main-ads .carousel .slides img,
+.slides img {
+    width: 100%; /* ถูกกำหนดไว้ซ้ำซ้อน รวมไว้ที่เดียว */
+    height: 430px;
+    aspect-ratio: 3 / 1;
+    object-fit: contain;
+    background: #000;
+}
+
+@keyframes slide {
+    0%, 20%  { transform: translateX(0%); }
+    25%, 40%  { transform: translateX(-20%); }
+    45%, 60%  { transform: translateX(-40%); }
+    65%, 80%  { transform: translateX(-60%); }
+    85%, 100% { transform: translateX(-80%); }
+}
+
+/* --- โฆษณาย่อย --- */
+.ads-1 img {
+    margin-top: 15px;
+    width: 1290px;
+    height: 258px;
+}
+
+/* --- ส่วนหมวดหมู่สินค้า --- */
+.cards-container {
+    margin-top: 15px;
+    height: auto;
+    background: #ffff;
+    padding: 5px;
+}
+
+.card-table {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.2s;
+    box-sizing: border-box;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    border: 0.25px solid #4cbb17;
+}
+
+.img-card {
+    width: 100px;
+    height: 100px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #fef6f5;
+}
+
+.text-type p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* --- ส่วนหัวข้อ "สินค้า" --- */
+.topic-product-text {
+    margin-top: 15px;
+    background: #fff;
+    text-align: center;
+}
+.product {
+    margin-bottom: 110px;
+}
+.product h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 200px);
+    justify-content: center;
+    gap: 20px;
+}
+.product-card {
+    width: 200px;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9e9e9;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.product-info {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+    min-height: 45px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.product-info p {
+    font-size: 0.85rem;
+    color: #666;
+    margin: 4px 0;
+}
+.product-info p:first-of-type {
+    white-space: nowrap; /* ไม่ให้ขึ้นบรรทัดใหม่ */
+    overflow: hidden; /* ซ่อนข้อความที่ล้น */
+    text-overflow: ellipsis; /* แสดง ... เมื่อข้อความล้น */
+}
+.product-info p:nth-of-type(2) {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fa2c99;
+}
+
+/* --- สไตล์เมื่อไม่มีสินค้า --- */
+.no-product {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #aaa;
+    font-size: 1.2rem;
+}
+
+.no-product i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+/* =========================================
+   4. ส่วนท้าย (Footer)
+   ========================================= */
+.main-under {
+    width: 100%;
+    min-height: 100px;
+    margin-top: 45px;
+    background: #fa2c99;
+    padding: 5px 25px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.main-under-topic {
+    width: 20%;
+    font-size: 1.05rem;
+    color: #fff;
+    text-align: center;
+}
+
+.main-under2 {
+    width: 100%;
+    height: 45px;
+    background: #fa2c99;
+    padding: 5px 25px;
+    color: #fff;
+}
+
+/* =========================================
+   5. ส่วนพิเศษและสำหรับมือถือ
+   ========================================= */
+.sp-1 {
+    display: none;
+}
+.sp-1:hover {
+    color: #4cbb17;
+}
+
+.เเท็บdropdrown1 {
+    display: none;
+    margin: 0 auto;
+    justify-content: center;
+    width: 100%;
+    height: 60px;
+}
+/* --- เมนูด้านล่างสำหรับมือถือ --- */
+.main-meun-under-mini-but-1 {
+    display: none;
+    width: 100%;
+    height: 110px;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    background: #fa2c99;
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    z-index: 1000;
+    flex-wrap: nowrap;
+}
+.meun-mini-but-1 {
+    margin: auto;
+    text-align: center;
+    width: 20%;
+    color: #fff;
+    background: transparent;
+    border: 0px;
+    font-size: 1.08rem;
+}
+
+.meun-mini-but-1:hover {
+    color: #4cbb17;
+}
+
+.meun-mini-but-1:hover .profile-img-mini {
+    border: 2px solid #4cbb17;
+}
+
+.meun-mini-but-1 p {
+    margin-top: 2px;
+}
+
+.profile-img-mini {
+    width: 75px;
+    height: 75px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+.screen-error {
+    display: none;
+    background: #fef6f5;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+}
+.text-error {
+    font-family: "Sarabun", sans-serif;
+    margin: 25px auto;
+    text-align: center;
+    border: 0.5px solid black;
+    color: #fa2c99;
+    padding: 7px 3px 5px 3px;
+    border-radius: 7px;
+}
+.text-error h1 { font-size: 28px; }
+.text-error h2 { font-size: 22px; }
+.text-error h3 { margin-top: 0; font-size: 16px; }
+.img-error img {
+    display: flex;
+    width: 100px;
+    height: 100px;
+    margin: auto;
+}
+
+.last-text-error {
+    font-size: 14px;
+}
+/* =========================================
+   6. Media Queries (การปรับโค้ดตามขนาดหน้าจอ)
+   ========================================= */
+@media (max-width: 1310px) {
+    nav.container {
+        max-width: 1032px;
+    }
+    .main-ads {
+        width: 1032px;
+        height: 344px;
+    }
+    .main-ads .carousel .slides img {
+        width: 1032px;
+        height: 344px;
+    }
+    .ads-1 img {
+        width: 1032px;
+        height: 206.4px;
+    }
+    .card-table {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+@media (max-width: 1050px) {
+    .ค้นหา {
+        display: none;
+    }
+    .sp-1 {
+        display: block;
+    }
+    nav.container {
+        max-width: 825.6px;
+    }
+    .main-ads {
+        width: 825.6px;
+        height: 275.2px;
+    }
+    .main-ads .carousel .slides img {
+        width: 825.6px;
+        height: 275.2px;
+    }
+    .ads-1 img {
+        width: 825.6px;
+        height: 165.12px;
+    }
+    .card-table {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+@media (max-width: 860px) {
+    body {
+        margin-bottom: 110px;
+    }
+    .icon-but-1,
+    .icon-meun .profile-img,
+    .cards-container,
+    .ads-1 img,
+    .main-under,
+    .main-under2 {
+        display: none;
+    }
+    .main-meun-under-mini-but-1 {
+        display: flex;
+        height: 80px;
+    }
+    .main-ads {
+        width: 700px;
+        height: 233.33px;
+    }
+    .main-ads .carousel .slides img {
+        width: 700px;
+        height: 233.33px;
+    }
+    .product {
+        width: 98%;
+        height: auto;
+        margin: 15px auto;
+    }
+    header {
+        height: 100px;
+    }
+    .ค้นหา2 {
+        width: 100%;
+    }
+    .ค้นหา2 input {
+        border: 0.25px solid #ddd;
+    }
+    .meun-mini-but-1 {
+        font-size: 12px;
+    }
+    .meun-mini-but-1 i {
+        font-size: 25px;
+    }
+    .profile-img-mini {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (max-width: 730px) {
+    .main-ads {
+        display: none;
+    }
+}
+@media (max-width: 670px) {
+    .ค้นหา2 button {
+        display: none;
+    }
+    .ค้นหา2 input {
+        width: 98%;
+        border: 0.25px solid #ddd;
+    }
+}
+@media (max-width: 444px) {
+    #product-list {
+        grid-template-columns: repeat(2, 150px);
+        justify-content: center;
+        gap: 15px;
+    }
+    .product-card {
+        width: 150px;
+        height: 285px;
+    }
+    .product-card img {
+        height: 150px;
+    }
+    .product-info {
+        padding: 10px;
+    }
+    .product-info h3 {
+        font-size: 0.9rem;
+        min-height: 42px;
+        margin-bottom: 5px;
+    }
+    .product-info p {
+        font-size: 0.8rem;
+        margin: 3px 0;
+    }
+    .product-info p:nth-of-type(2) { /* ราคา */
+        font-size: 0.9rem;
+    }
+}
+@media (max-width: 300px) {
+    header,
+    nav,
+    footer,
+    .main-meun-under-mini-but-1 {
+        display: none;
+    }
+    .screen-error {
+        display: block;
+    }
+}
+@media (max-width: 340px) {
+        #product-list {
+            grid-template-columns: repeat(2, 125px);
+            gap: 10px;
+        }
+        .product-card {
+            width: 125px;
+            height: 237.5px;
+        }
+        .product-card img {
+            height: 125px;
+        }
+        .product-info {
+            padding: 8px;
+        }
+        .product-info h3 {
+            font-size: 0.85rem;
+            min-height: 38px;
+        }
+        .product-info p {
+            font-size: 0.75rem;
+        }
+        .product-info p:nth-of-type(2) { /* ราคา */
+            font-size: 0.85rem;
+        }
+    }

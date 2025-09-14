@@ -1,0 +1,589 @@
+/* ========== Base ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+}
+body {
+  background: #fef6f5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ========== Header ========== */
+.header-main {
+  position: relative;            /* ให้วางปุ่มแบบ absolute ได้ */
+  display: flex;
+  align-items: center;           /* จัดกลางแนวตั้ง */
+  width: 100%;
+  height: 110px;
+  flex-wrap: nowrap;
+  padding: 0 10%;
+  background: #fa2c99;
+  color: #fff;                   /* เดิมใช้ #ffff → แก้ให้ชัดเจน */
+}
+
+/* ========== Layout ========== */
+.container {
+  display: flex;
+  width: 65%;
+  min-height: 500px;
+  flex-wrap: nowrap;
+  padding: 15px 55px 0 55px;
+  margin: 0 auto;
+}
+.container .main-menu {
+  display: flex;
+  width: 30%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+.container .main-menu img {
+  width: 120px;
+  height: 120px;
+  border: 0.5px solid black;
+  border-radius: 100%;
+  background: #fff;
+  margin: 0;
+  object-fit: cover;
+}
+.container .main-menu p {
+  font-size: 1.15rem;
+  color: black;
+  margin-top: 7px;
+}
+.container .main-menu p:hover {
+  color: #fa2c99;
+}
+
+/* หน้าแสดงผล */
+.Information-screen {
+  display: flex;
+  width: 70%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 8px;                /* กันชิดขอบ */
+}
+/* ====== ควบคุมกรอบที่ใช้ฝัง order.php ====== */
+#info-screen.Information-screen{
+  /* จากเดิม center → ให้แนบด้านบนและยืดเต็มกว้าง */
+  align-items: stretch;
+  justify-content: flex-start;
+  padding-top: 2px;     /* ชิดบนแทบสุด */
+  overflow: auto;       /* เนื้อหายาวให้เลื่อน */
+  min-height: 0;        /* แก้ปัญหา flex overflow */
+}
+
+/* กล่องหลักของ order.php ให้พอดีกล่อง parent และไม่เหลือระยะบน */
+#info-screen .order-management-container{
+  background: var(--odr-bg);
+  border: 1px solid var(--odr-bd);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.04);
+  color: var(--odr-tx);
+}
+
+/* ตารางกิน 100% ของพื้นที่ .Information-screen เสมอ และไม่เกินออก */
+#info-screen .order-table{
+  width: 100%;
+  max-width: 100%;
+  margin: 0;                    /* ชิดบน/ล่างเต็มๆ */
+  border-collapse: collapse;
+  table-layout: fixed;          /* ป้องกันล้นแนวนอน */
+  box-sizing: border-box;
+}
+
+/* เซลล์ให้ตัดคำ/ตัดเกินอย่างสวยงาม */
+#info-screen .order-table th,
+#info-screen .order-table td{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* คอลัมน์รูป+ชื่อ ให้ไม่ดันตารางล้น */
+#info-screen .order-table .cell-product{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;                /* ให้ span ถูกตัดได้ */
+}
+#info-screen .order-table .cell-product img{
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+#info-screen .order-table .cell-product span{
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* หัวข้อให้กระชับและชิดบน */
+#info-screen .order-management-container > h1{
+  font-size: 18px;
+  margin: 2px 0 8px;   /* ชิดบน */
+}
+
+/* ตัวเลือกเสริม: ถ้าจอแคบมาก ให้ย่อขนาดฟอนต์เซลล์ลงเล็กน้อย */
+@media (max-width: 480px){
+  #info-screen .order-table th,
+  #info-screen .order-table td{
+    font-size: 13px;
+  }
+}
+
+/* ========== Hamburger Button ========== */
+/* ปุ่มเมนู (ซ่อนบนจอใหญ่) */
+.menu-toggle {
+  display: none;                 /* จะเปิดเฉพาะ ≤1200px */
+  position: absolute;
+  right: 10%;                    /* ให้พอดีกับ padding-right ของ header */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #fff;
+  transition: color .2s ease, transform .15s ease;
+  z-index: 2;
+}
+.menu-toggle i {
+  font-size: 22px;
+  line-height: 1;
+}
+.menu-toggle:hover {
+  color: #ffd1e7;                /* โทนชมพูอ่อนเข้ากับธีม */
+  transform: translateY(-50%) scale(1.06);
+}
+.menu-toggle:active {
+  transform: translateY(-50%) scale(0.98);
+}
+.menu-toggle:focus-visible {
+  outline: 2px solid #ffd1e7;
+  outline-offset: 2px;
+}
+
+/* ========== Drawer (Slide-in Menu) ========== */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;          /* เปิดเมื่อมี .drawer-open ที่ body */
+}
+.drawer-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  opacity: 0;
+  transition: .25s;
+}
+.drawer-panel {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  width: min(86vw, 360px);
+  background: #fff;
+  transform: translateX(-100%);
+  transition: transform .28s ease;
+  box-shadow: 2px 0 24px rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+}
+.drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: #fa2c99;
+  color: #fff;
+}
+.drawer-avatar {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.1);
+}
+.drawer-username { font-weight: 700; font-size: 1.05rem; }
+.drawer-close {
+  margin-left: auto;
+  font-size: 28px;
+  line-height: 1;
+  color: #fff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+.drawer-line { border: 0; border-top: 1px solid #f0f0f0; margin: 0; }
+.drawer-list {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 6px;
+}
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 12px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #eee;
+  color: #111;
+  cursor: pointer;
+}
+.drawer-link:hover {
+  border-color: #fa2c99;
+  color: #fa2c99;
+  background: #fff7fb;
+}
+.drawer-link.logout {
+  color: #b91c1c;
+  border-color: #f1d0d0;
+  background: #fff;
+}
+.drawer-link.logout:hover {
+  background: #fff3f3;
+  color: #991b1b;
+}
+
+/* เปิด Drawer เมื่อ body มีคลาสนี้ */
+body.drawer-open .drawer { pointer-events: auto; }
+body.drawer-open .drawer-overlay { opacity: 1; }
+body.drawer-open .drawer-panel { transform: translateX(0%); }
+
+/* ========== Breakpoint ≤1400px ========== */
+@media (max-width: 1400px) {
+  .container {
+    width: 100%;
+    padding: 15px 16px 0 16px;   /* มี gutter ข้าง */
+  }
+  .container .main-menu { 
+    display: none;               /* ซ่อน sidebar */
+  }
+  .Information-screen {
+    width: 100%;
+    align-items: stretch;        /* เนื้อหากินเต็มความกว้าง */
+  }
+  .menu-toggle {
+    display: inline-flex;        /* แสดงปุ่มเมนู */
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 10%;                  /* ให้พอดีกับ padding-right ของ header */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+  }
+}
+/* (ออปชัน) ถ้าอยากให้ปุ่มชิดขวาสุดจริง ๆ:
+@media (max-width: 1200px) {
+  .menu-toggle { right: 8px; }
+}
+*/
+/*หน้าที่5 การขายของ*/
+.Information-screen-5 {
+    display: flex;
+    width: 70%;
+    min-height: 500px;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    background: #ffff;
+    margin: 0;
+    border-radius: 15px;
+    -webkit-box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+    -moz-box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.12);
+    flex-wrap: nowrap;
+}
+.icon-wrapper {
+    display: flex;
+    justify-content: space-between; /* เว้นระยะห่าง */
+    width: 100%;
+    height: 75px;
+    margin-top: 10px;
+    gap: 10px; /* เพิ่มช่องว่างระหว่างกล่อง */
+}
+.img-icon-วิธีการ1,.img-icon-วิธีการ2,.img-icon-วิธีการ3 {
+    width: 33.33%;
+    text-align: center;
+}
+.Information-screen-5 .icon-wrapper > div {
+    flex: 1;
+    text-align: center;
+}
+.img-icon-วิธีการ1 .body-icon-วิธีการ,.img-icon-วิธีการ2 .body-icon-วิธีการ,.img-icon-วิธีการ3 .body-icon-วิธีการ {
+    width: 50px;
+    height: 50px;
+    background: #fa2c99;
+    border: 0.25px solid black;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin: 0 auto 5px auto; /* จัดให้อยู่ตรงกลาง */
+}
+.icon-wrapper span {
+    margin-top: 20px;
+    font-size: 1.15rem;
+    color: black;
+}
+/*ขั้น1ของการสมัคร*/
+form {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    font-family: "Sarabun", sans-serif;
+}
+
+form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"],
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+form input[type="text"]:hover,
+form input[type="email"]:hover,
+form input[type="tel"]:hover,
+form select:hover {
+    border-color: #fa2c99;
+    outline: none;
+}
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form input[type="tel"]:focus,
+form select:focus {
+    border-color: #fa2c99;
+    outline: none;
+}
+
+form input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+form a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+form a:hover {
+    text-decoration: underline;
+}
+form button[type="submit"] {
+    display: flex;
+    margin: auto;
+    padding: 12px 25px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button[type="submit"]:hover {
+    background-color: #fa2c99;
+}
+form div {
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+/*หัวข้อล่าง*/
+.main-under {
+    width: 100%;
+    min-height: 100px;
+    margin-top: 25px;
+    padding: 5px 25px 5px 25px;
+    display: flex;           /* ทำให้ลูกเป็นแนวนอน */
+    flex-wrap: nowrap;
+    background: #fa2c99;
+}
+.main-under2 {
+    width: 100%;
+    height: 45px;
+    padding: 5px 25px 5px 25px;
+    color: #000;
+    background: #fa2c99;
+}
+/*ข้อมูลเเต่ละส่วน*/
+.main-under-topic {
+    width: 20%;
+    font-size: 1.05rem;
+    color: #000;
+    text-align: center;
+}
+/**/
+.main-meun-under-mini-but-1 {
+    display: none;
+    width: 100%;
+    height: 110px;
+    position: fixed;       /* ตรึงตำแหน่ง */
+    left: 0;               /* ชิดซ้าย */
+    bottom: 0;             /* ชิดล่าง */
+    width: 100%;           /* กว้างเต็มจอ */
+    background: #fa2c99;      /* พื้นหลัง */
+    color: #fff;           /* ตัวหนังสือสีขาว */
+    text-align: center;    /* จัดกลาง */
+    padding: 10px 0;
+    z-index: 1000;
+    flex-wrap: nowrap;
+}
+.meun-mini-but-1 {
+    margin: auto;
+    text-align: center;
+    width: 20%;
+    color: #fff;
+    background: transparent;
+    border: 0px;
+    font-size: 1.08rem;
+}
+.meun-mini-but-1:hover {
+    color: #4cbb17;
+}
+.meun-mini-but-1:hover .profile-img-mini {
+  border: 2px solid #4cbb17;
+}
+.meun-mini-but-1 p {
+    margin-top: 2px;
+}
+.profile-img-mini {
+    width: 75px;
+    height: 75px;
+    border-radius: 100%;
+    object-fit: cover;
+}
+/*สิ่งพิเศษจากการลงชื่อเข้าใช้*/
+.profile-img {
+    width: 75px;
+    height: 75px;
+    border-radius: 100%;
+}
+/*หน้าที่ขึ้นเมื่อหน้าจอต่ำกว่า 300px*/
+.screen-error {
+    display: none;
+    background: #fef6f5;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+}
+.text-error {
+    font-family: "Sarabun", sans-serif;
+    margin: 25px auto;
+    text-align: center;
+    border: 0.5px solid black;
+    color: #fa2c99;
+    padding: 7px 3px 5px 3px;
+    border-radius: 7px;
+}
+.text-error h1 {
+    font-size: 28px;
+}
+.text-error h2 {
+    font-size: 22px;
+}
+.text-error h3 {
+    margin-top: 0;
+    font-size: 16px;
+}
+.img-error img {
+    display: flex;
+    width: 100px;
+    height: 100px;
+    margin: auto;
+}
+.last-text-error {
+    font-size: 14px;
+}
+@media (max-width:860px) {
+.icon-but-1 {
+    display: none;
+}
+.main-meun-under-mini-but-1 {
+    display: flex;
+}
+.container {
+    margin: 0 auto;
+    text-align: center;
+}
+.cards-container {
+    display: none;
+}
+.ads-1 img {
+    display: none;
+}
+.main-under {
+    display: none;
+}
+.main-under2 {
+    display: none;
+}
+.icon-meun .profile-img {
+    display: none;
+}
+.meun-mini-but-1 {
+    font-size: 12px;
+}
+.main-meun-under-mini-but-1 {
+    height: 80px;
+}
+.profile-img-mini {
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+}
+.meun-mini-but-1 i {
+    font-size: 25px;
+}
+}
+@media (max-width: 300px) {
+  .header-main,
+  .container,
+  footer,
+  .main-under,
+  .main-under2,
+  .main-under-mini,
+  .drawer,
+  .swal2-container {
+    display: none !important;
+  }
+  .screen-error { display:block !important; min-height:100vh; }
+}

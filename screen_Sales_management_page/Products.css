@@ -1,0 +1,575 @@
+/* ใช้ Flexbox เพื่อจัดการ layout ของส่วนของสินค้า */
+.sm-card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+#product-add-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+#product-add-form input, #product-add-form select, #product-add-form textarea {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+/* ปรับแต่งให้ปุ่ม เพิ่มแบบสินค้า */
+#variant-add-row {
+  background-color: #fa2c99;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+}
+
+#variant-add-row:hover {
+  background-color: #d0197b;
+}
+
+.sm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.sm-table th, .sm-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.sm-table th {
+  background-color: #f4f4f4;
+}
+
+.sm-btn {
+  background-color: #fa2c99;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+}
+
+.sm-btn:hover {
+  background-color: #d0197b;
+}
+
+/* ทำให้ Card ของสินค้าทั้งหมดดูสวยงาม */
+.product-card {
+  background-color: #fff;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out;
+  margin-bottom: 20px;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.product-info h3 {
+  font-size: 1.2rem;
+  margin: 10px 0;
+  color: #333;
+}
+
+.product-info p {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 5px 0;
+}
+
+.product-info button {
+  background-color: #fa2c99;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+.product-info button:hover {
+  background-color: #d0197b;
+}
+
+/* ทำให้การแสดงสินค้าในหน้าแรกเป็น responsive โดยการใช้ Grid */
+.product-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* สามารถแสดงได้หลายคอลัมน์ */
+  gap: 20px;
+}
+
+.product-table .no-product {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+}
+
+/* ทำให้สินค้าแสดงแบบ 1 คอลัมน์เมื่อหน้าจอแคบ */
+@media (max-width: 600px) {
+  .product-table {
+    grid-template-columns: 1fr; /* ให้แสดงแค่ 1 คอลัมน์ในมือถือ */
+  }
+
+  .sm-card {
+    padding: 15px;
+  }
+
+  .sm-table th, .sm-table td {
+    padding: 8px;
+  }
+
+  .product-card {
+    max-width: 100%;
+  }
+}
+/* ฟอร์มการกรอกข้อมูล */
+#product-add-form input, 
+#product-add-form select, 
+#product-add-form textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: #f9f9f9;
+  width: 100%;
+  transition: border 0.3s ease, background-color 0.3s ease;
+}
+
+/* ให้มีการเปลี่ยนสีของ border เมื่อได้รับการ focus */
+#product-add-form input:focus, 
+#product-add-form select:focus, 
+#product-add-form textarea:focus {
+  outline: none;
+  border-color: #fa2c99;
+  background-color: #fff;
+}
+
+/* ช่องกรอกชื่อสินค้า */
+#product-add-form input[type="text"] {
+  margin-bottom: 16px;
+}
+
+/* ช่องกรอกคำอธิบายสินค้า */
+#product-add-form textarea {
+  resize: vertical;  /* ให้สามารถขยาย/ย่อ ขนาดของ textarea ได้ */
+  height: 120px;
+  margin-bottom: 16px;
+}
+
+/* ปรับสไตล์ให้กับ select และ input ในฟอร์ม */
+#product-add-form select {
+  font-size: 1rem;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  transition: border 0.3s ease, background-color 0.3s ease;
+  width: 100%;
+}
+
+/* ปรับแต่งปุ่ม */
+#variant-add-row {
+  background-color: #fa2c99;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+#variant-add-row:hover {
+  background-color: #d0197b;
+}
+
+/* ปรับแต่งปุ่มรูปภาพ */
+#product-images-input {
+  display: none;
+}
+
+#product-images-preview {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#product-images-preview img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+#product-images-preview button {
+  background-color: #ff4f4f;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: none;
+}
+
+#product-images-preview button:hover {
+  background-color: #ff2f2f;
+}
+
+/* ปรับแต่งปุ่มสำหรับการเพิ่มสินค้า */
+.sm-btn {
+  background-color: #fa2c99;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-size: 1.2rem;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.sm-btn:hover {
+  background-color: #d0197b;
+}
+
+/* ปรับแต่ง table ที่ใช้แสดงข้อมูลสินค้า */
+.sm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.sm-table th, .sm-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.sm-table th {
+  background-color: #f4f4f4;
+}
+
+/* ช่องกรอกข้อมูลในตาราง */
+.sm-table input[type="text"], .sm-table input[type="number"], .sm-table select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+}
+
+/* ปรับแต่งให้ปุ่มลบในตารางดูสะดุดตา */
+.sm-table .sm-btn {
+  background-color: #ff4f4f;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.sm-table .sm-btn:hover {
+  background-color: #d0197b;
+}
+
+/* การจัดการภาพในช่อง input */
+.sm-table img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ทำให้ตัวเลือกในช่อง select มีความสวยงาม */
+.sm-table select {
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+}
+
+/* สไตล์เพิ่มเติมสำหรับปุ่มลบในตาราง */
+.sm-table td .sm-btn {
+  background-color: #ff4f4f;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  border: none;
+}
+
+.sm-table td .sm-btn:hover {
+  background-color: #d0197b;
+}
+
+/* ปรับสไตล์ให้เหมาะสมเมื่อแสดงในมือถือ */
+@media (max-width: 768px) {
+  #product-add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .sm-table th, .sm-table td {
+    padding: 10px;
+  }
+
+  .sm-btn {
+    padding: 10px 18px;
+    font-size: 1rem;
+  }
+}
+/* เริ่มต้นสไตล์สำหรับหน้าจอที่มีขนาดมากกว่า 300px */
+#product-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);  /* แสดง 5 คอลัมน์ */
+  gap: 16px;
+  padding: 20px;
+}
+
+/* เมื่อความกว้างของหน้าจอน้อยกว่า 768px (แท็บเล็ตหรือโทรศัพท์) */
+@media (max-width: 768px) {
+  #product-list {
+    grid-template-columns: repeat(3, 1fr);  /* แสดง 3 คอลัมน์ */
+  }
+}
+
+/* เมื่อความกว้างของหน้าจอน้อยกว่า 500px */
+@media (max-width: 500px) {
+  #product-list {
+    grid-template-columns: repeat(2, 1fr);  /* แสดง 2 คอลัมน์ */
+  }
+}
+
+/* เมื่อความกว้างของหน้าจอน้อยกว่า 300px (สำหรับหน้าจอเล็กที่สุด) */
+@media (max-width: 300px) {
+  #product-list {
+    grid-template-columns: 1fr;  /* แสดง 1 คอลัมน์ */
+    gap: 8px;  /* ลดช่องว่างระหว่างคอลัมน์ */
+    padding: 10px;  /* ลดการ padding */
+  }
+  .product-card {
+    padding: 8px;  /* ปรับ padding ของ card */
+    font-size: 0.9rem;  /* ลดขนาดฟอนต์ */
+  }
+}
+/* การตั้งค่าพื้นฐาน */
+.sm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sm-table th, .sm-table td {
+  padding: 8px;
+  text-align: center;
+}
+
+.sm-table th {
+  background-color: #f2f2f2;
+}
+
+/* สำหรับหน้าจอใหญ่ (ปกติ) */
+@media (min-width: 600px) {
+  /* แสดงทั้งหมด */
+  .product-card {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+
+  .sm-table td {
+    display: table-cell;
+  }
+}
+
+/* สำหรับหน้าจอเล็ก */
+@media (max-width: 599px) {
+  /* แสดงบางส่วนและมีปุ่มดูข้อมูลเพิ่มเติม */
+  .sm-table td:nth-child(n+4) { 
+    display: none;  /* ซ่อนคอลัมน์บางส่วน */
+  }
+
+  .sm-table th:nth-child(n+4) {
+    display: none;
+  }
+
+  /* เพิ่มปุ่มดูข้อมูลเพิ่มเติม */
+  .show-more-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 5px;
+    text-align: center;
+  }
+}
+
+/* ปรับเปลี่ยนในขนาดหน้าจอเล็กมาก (ต่ำกว่า 300px) */
+@media (max-width: 300px) {
+  .sm-table td, .sm-table th {
+    font-size: 12px;
+  }
+}
+/* CSS สำหรับหน้า Products.php */
+.sm-card {
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+/* ปรับฟอร์มการเพิ่มสินค้า */
+.product-add-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.product-add-form input,
+.product-add-form select,
+.product-add-form textarea {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.product-add-form .full-width-textarea {
+  grid-column: span 4;
+  height: 120px;
+}
+
+.variant-builder {
+  grid-column: span 4;
+}
+
+.image-upload {
+  grid-column: span 4;
+}
+
+.image-upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px dashed #ddd;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.image-instructions {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.submit-btn {
+  grid-column: span 4;
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #45a049;
+}
+
+/* สำหรับการจัดการตารางสินค้า */
+.sm-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.sm-table th, .sm-table td {
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.sm-table th {
+  background-color: #f2f2f2;
+}
+
+/* สำหรับหน้าจอเล็ก (มือถือ) */
+@media (max-width: 767px) {
+  .product-add-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sm-table td:nth-child(n+4), .sm-table th:nth-child(n+4) {
+    display: none;
+  }
+
+  .sm-table th, .sm-table td {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .show-more-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+}
+
+/* สำหรับหน้าจอใหญ่ (พีซี) */
+@media (min-width: 768px) {
+  .product-add-form {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .sm-table td, .sm-table th {
+    display: table-cell;
+  }
+}

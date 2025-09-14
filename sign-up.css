@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+body {
+    background: #fef6f5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* ให้เต็มหน้าจอแนวตั้ง */
+}
+.header-main {
+    display: flex;
+    width: 100%;
+    height: 110px;
+    flex-wrap: nowrap;
+    padding: 0 10%;
+}
+.container {
+    width: 100%;
+    height: 1500px;
+    background: #fa2c99;
+}
+.container-input {
+    width: 650px;
+    height: 1400px;
+    margin: 50px auto;
+    border: 0.25 solid black;
+    border-radius: 7px;
+    background: #ffff;
+    padding: 15px;
+}
+.container-input form h3{
+    text-align: center;
+    font-size: 1.75rem;
+}
+.container-input form h4 {
+    font-size: 1.35rem;
+    margin-bottom: 7px;
+}
+.container-input form label {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+.container-input form input {
+    width: 95%;
+    height: 35px;
+    outline: none;
+    border: 0.25px solid black;
+    padding: 3px;
+    margin-top: 5px;
+    font-size: 1.1rem;
+    border-radius: 3px;
+}
+.container-input form input:hover {
+    border: 1px solid #4cbb17;
+}
+.container-input form input:focus {
+    border: 1px solid #4cbb17;
+}
+.container-input form select {
+    width: 95%;
+    height: 35px;
+    outline: none;
+    border: 0.25px solid black;
+    padding: 3px;
+    font-size: 1.15rem;
+    margin-bottom: 7px;
+    text-align: center;
+}
+.container-input form select:hover {
+    border: 1px solid #4cbb17;
+}
+.container-input form button {
+    display: flex;
+    justify-content: center;  /* จัดข้อความกลางแนวนอน */
+    align-items: center;      /* จัดข้อความกลางแนวตั้ง */
+    margin: 8px auto;
+    width: 90%;
+    height: 40px;
+    font-size: 1.25rem;
+    background-color: #e972b2;
+    border: 0.25px solid #ddd;
+    border-radius: 7px;
+    padding: 5px;
+    color: #fff;
+    -webkit-box-shadow: 0 30px 50px rgba(0,0,0,.2);
+    box-shadow: 0 30px 50px rgba(0,0,0,.2);
+    cursor: pointer; /* แนะนำเพิ่ม เพื่อให้เป็นปุ่มจริงๆ */
+}
+.container-input form button:hover {
+    border: 0.5px solid #4cbb17;
+    background: #fff;
+    color: #4cbb17;
+}
+/*หัวข้อล่าง*/
+.main-under {
+    width: 100%;
+    min-height: 100px;
+    margin-top: 0px;
+    padding: 5px 25px 5px 25px;
+    display: flex;           /* ทำให้ลูกเป็นแนวนอน */
+    flex-wrap: nowrap;
+}
+.main-under2 {
+    width: 100%;
+    height: 45px;
+    padding: 5px 25px 5px 25px;
+    color: #000;
+}
+/*ข้อมูลเเต่ละส่วน*/
+.main-under-topic {
+    width: 20%;
+    font-size: 1.05rem;
+    color: #000;
+    text-align: center;
+}

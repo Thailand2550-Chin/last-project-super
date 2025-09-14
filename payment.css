@@ -1,0 +1,209 @@
+/* =======================================================
+   PAYMENT / TRANSFER UI (Bank-like)  — keep theme color
+   ======================================================= */
+
+/* 0) Variables */
+:root{
+  --accent:#fa2c99;   /* ห้ามเปลี่ยนธีมสี */
+  --text:#222;
+  --muted:#666;
+  --border:#e9e9e9;
+  --bg:#f7f7fb;
+  --soft:#fafafa;
+  --shadow-sm:0 6px 22px rgba(0,0,0,.08);
+  --shadow-md:0 14px 44px rgba(0,0,0,.12);
+}
+
+/* 1) Page base */
+html,body{
+  height:100%;
+  font-family:"Sarabun",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(250,44,153,.06), transparent 60%),
+    linear-gradient(#fff, var(--bg));
+}
+*{ box-sizing:border-box }
+
+/* 2) Card container */
+.transfer-container{
+  width:min(760px, 92vw);
+  margin: 28px auto;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+
+/* 3) Header with accent ribbon */
+.transfer-header{
+  position:relative;
+  padding:18px 22px;
+  border-bottom:1px solid #f0f0f0;
+  background: #fff;
+}
+.transfer-header::before{
+  content:"";
+  position:absolute; inset:0 auto auto 0;
+  height:4px; width:120px;
+  background:var(--accent);
+  border-radius:0 0 6px 0;
+}
+.transfer-header h1{
+  margin:0;
+  font-size:clamp(1.2rem, 1.05rem + .7vw, 1.6rem);
+  font-weight:800;
+  letter-spacing:.2px;
+}
+
+/* 4) Body layout */
+.transfer-body{
+  padding:20px 22px 6px;
+  display:grid;
+  gap:18px;
+}
+
+/* Party blocks (From / To) laid side-by-side on wide, stacked on mobile) */
+@media (min-width: 720px){
+  .transfer-body{
+    grid-template-columns: 1fr 1fr;
+    align-items:start;
+  }
+}
+
+/* 4.1 Party block */
+.party-info{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  position:relative;
+}
+.party-info h2{
+  margin:0 0 12px 0;
+  font-size:1.02rem;
+  font-weight:800;
+  color:#333;
+  display:flex; align-items:center; gap:8px;
+}
+.party-details{
+  display:flex; gap:12px; align-items:center;
+}
+.party-icon{
+  height:48px; width:48px; flex:0 0 48px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  background: rgba(250,44,153,.10);
+  border:1px solid rgba(250,44,153,.20);
+  color:var(--accent);
+  font-size:1.2rem;
+}
+.party-details .details{
+  min-width:0;
+}
+.party-details .name{
+  margin:0 0 4px 0;
+  font-weight:800; color:#2a2a2a;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.party-details .bank-info{
+  margin:0;
+  color:var(--accent);
+  font-weight:700;
+  font-size:.96rem;
+  padding:4px 10px;
+  display:inline-block;
+  border-radius:999px;
+  background:rgba(250,44,153,.08);
+  border:1px solid rgba(250,44,153,.18);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4.2 Visual connector (arrow) between From → To */
+@media (min-width: 720px){
+  .party-info:first-of-type::after{
+    content:"\f061"; /* fa-arrow-right */
+    font-family:"Font Awesome 6 Free";
+    font-weight:900;
+    position:absolute;
+    right:-14px; top:50%; transform:translateY(-50%);
+    background:#fff; color:#aaa;
+    border:1px solid #eee; width:28px; height:28px;
+    display:grid; place-items:center;
+    border-radius:50%;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+  }
+}
+@media (max-width: 719.98px){
+  .party-info + .party-info{ margin-top:8px; }
+  .party-info:first-of-type::after{
+    content:"\f063"; /* fa-arrow-down */
+    font-family:"Font Awesome 6 Free"; font-weight:900;
+    position:absolute; left:50%; bottom:-14px; transform:translateX(-50%);
+    background:#fff; color:#aaa;
+    border:1px solid #eee; width:28px; height:28px;
+    display:grid; place-items:center;
+    border-radius:50%;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+  }
+}
+
+/* 5) Amount block (full-width) */
+.transfer-amount{
+  grid-column:1 / -1;  /* กินเต็มแถว */
+  margin-top:2px;
+  background: linear-gradient(180deg, #fff, #fff), 
+              radial-gradient(600px 200px at 10% 0%, rgba(250,44,153,.05), transparent 50%);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 20px;
+  text-align:center;
+}
+.amount-label{
+  margin:0; color:#777; font-size:.98rem;
+}
+.amount-value{
+  margin:.3rem 0 .2rem;
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+  font-weight:900; letter-spacing:.3px;
+  color:var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.fee{
+  margin:0; color:#8a8a8a; font-size:.92rem;
+}
+
+/* 6) Footer / CTA */
+.transfer-footer{
+  padding:16px 22px 24px;
+  display:flex; justify-content:center;
+}
+.transfer-btn{
+  width:min(420px, 100%);
+  padding:14px 16px;
+  background:var(--accent);
+  color:#fff; border:none; border-radius:12px;
+  font-size:1.06rem; font-weight:900; letter-spacing:.2px;
+  cursor:pointer;
+  box-shadow:0 10px 28px rgba(250,44,153,.30);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.transfer-btn:hover{
+  transform: translateY(-1px);
+  box-shadow:0 16px 38px rgba(250,44,153,.34);
+}
+.transfer-btn:active{ transform: translateY(0); }
+.transfer-btn:focus-visible{
+  outline:3px solid rgba(250,44,153,.28);
+  outline-offset:2px;
+}
+
+/* 7) Tiny helper for very small screens */
+@media (max-width: 380px){
+  .party-icon{ width:44px; height:44px; font-size:1.05rem; }
+  .transfer-container{ border-radius:14px; }
+  .transfer-header{ padding:16px 16px; }
+  .transfer-body{ padding:16px; }
+  .transfer-footer{ padding:12px 16px 20px; }
+}

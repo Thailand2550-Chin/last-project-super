@@ -1,0 +1,112 @@
+/* /shop/Sales_management_page.css */
+:root{
+  --brand:#fa2c99;          /* ธีมผู้ใช้ */
+  --ink:#111827; --ink2:#374151; --muted:#6b7280;
+  --bg:#f8fafc; --card:#ffffff; --bd:#e5e7eb;
+}
+
+/* ---------- Reset / Base ---------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial}
+a{color:inherit}
+
+/* ---------- Header ---------- */
+.sm-header{
+  position:sticky; top:0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background:#fff; border-bottom:1px solid var(--bd); padding:10px 16px;
+}
+.sm-brand{display:flex;align-items:center;gap:10px;font-weight:900}
+.sm-brand img{width:28px;height:28px;object-fit:contain}
+.sm-brand span{letter-spacing:.2px}
+.sm-actions{display:flex;align-items:center;gap:8px}
+.sm-menu-toggle{
+  appearance:none;border:1px solid var(--bd);background:#fff;border-radius:10px;padding:8px 10px;cursor:pointer;
+  display:none; /* เดสก์ท็อป: ซ่อนปุ่ม */
+}
+.sm-go-store{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--brand);color:#fff;
+  border-radius:10px;padding:8px 12px;font-weight:700
+}
+
+/* ---------- Layout ---------- */
+.sm-layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:calc(100vh - 60px)}
+.sm-screen-container{padding:16px; min-width:0;} /* กันคอนเทนต์โดนบีบหาย */
+
+/* Sidebar */
+.sm-sidebar{
+  background:#fff;border-right:1px solid var(--bd);padding:14px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto
+}
+.sm-userchip{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sm-userchip i{font-size:22px;color:var(--brand)}
+.sm-userchip .name{font-weight:800}
+.sm-userchip .role{font-size:12px;color:var(--muted)}
+.sm-sidebar hr{border:0;border-top:1px solid var(--bd);margin:12px 0}
+
+/* Buttons */
+.sm-btn{
+  width:100%; text-align:left; display:flex; align-items:center; gap:10px;
+  background:#fff; border:1px solid var(--bd); color:var(--ink);
+  padding:10px 12px; border-radius:12px; cursor:pointer; margin-bottom:8px;
+}
+.sm-btn:hover{transform:translateY(-1px)}
+.sm-btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
+.sm-btn.active{border-color:var(--brand); box-shadow:0 0 0 2px #fa2c991a}
+.sm-btn.ghost{background:#fff; color:var(--ink2)}
+
+/* Cards / Tables */
+.sm-card{
+  background:var(--card); border:1px solid var(--bd); border-radius:16px; padding:16px;
+}
+.sm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:1100px){.sm-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sm-grid{grid-template-columns:1fr}}
+.sm-kpi h4{margin:0 0 6px; color:var(--muted); font-size:13px}
+.sm-kpi .val{font-size:28px; font-weight:900; letter-spacing:.3px}
+
+table.sm-table{width:100%;border-collapse:collapse}
+table.sm-table th, table.sm-table td{border-bottom:1px solid var(--bd);padding:10px 8px;text-align:left}
+table.sm-table th{color:var(--muted);font-weight:700}
+
+/* Loading / Error */
+.sm-loading{display:flex;align-items:center;gap:10px;color:var(--muted);padding:16px}
+.sm-loading .dot{width:14px;height:14px;border-radius:50%;border:3px solid #eee;border-top-color:var(--brand);animation:smspin .8s linear infinite}
+@keyframes smspin{to{transform:rotate(360deg)}}
+.sm-err{color:#b91c1c;background:#fff5f5;border:1px solid #fecaca;border-radius:12px;padding:12px}
+
+/* ---------- Drawer (มือถือ/จอแคบ) ---------- */
+#smDrawer{display:none; position:fixed; inset:0; z-index:100;}
+#smDrawer[aria-hidden="false"]{display:block}
+.sm-drawer-overlay{position:absolute; inset:0; background:rgba(0,0,0,.25)}
+.sm-drawer-panel{
+  position:absolute; top:0; bottom:0; left:0; width:78%; max-width:320px;
+  background:#fff; border-right:1px solid var(--bd); display:flex; flex-direction:column;
+}
+.sm-drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);padding:12px}
+.sm-drawer-body{padding:12px; overflow:auto}
+.sm-drawer-close{appearance:none;border:0;background:#fff;font-size:22px;cursor:pointer}
+body.sm-drawer-open{overflow:hidden}
+
+/* ---------- Responsive Rules ---------- */
+/* จอแคบ: ซ่อน sidebar, โชว์ปุ่ม, ใช้ 1 คอลัมน์ */
+@media (max-width:1000px){
+  .sm-layout{ grid-template-columns: 1fr; }
+  .sm-sidebar{ display:none; }
+  .sm-menu-toggle{ display:inline-flex; }
+}
+
+/* เดสก์ท็อป: ปุ่มต้องหาย, drawer ต้องไม่โผล่, sidebar แสดง */
+@media (min-width:1001px){
+  .sm-menu-toggle{ display:none !important; }
+  #smDrawer{ display:none !important; }
+  .sm-sidebar{ display:block; }
+}
+.go-manage {
+  display: none;
+}
+/* /shop/Sales_management_page.css */
+:root{
+  --brand:#fa2c99; /* <--- นี่คือตัวแปร CSS */
+  /* ... อื่นๆ */
+}

@@ -1,0 +1,470 @@
+.related-products-section {
+    margin-bottom: 110px;
+}
+/* product_detail.css */
+.product-detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; /* แบ่ง 2 คอลัมน์ ซ้าย:ขวา */
+    gap: 40px;
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* ========== ส่วนแกลเลอรีรูปภาพ (ซ้าย) ========== */
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+}
+.main-image-wrapper {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+#main-product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+.thumbnail-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* แสดง thumbnail 5 รูปต่อแถว */
+    gap: 10px;
+}
+.thumbnail-item {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 2px solid #eee;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.thumbnail-item:hover {
+    border-color: #f0c14b;
+}
+.thumbnail-item.active {
+    border-color: #fa2c99;
+}
+
+/* ========== ส่วนข้อมูลสินค้า (ขวา) ========== */
+.product-info-details h1 {
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+.product-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 15px;
+    color: #555;
+}
+.product-rating .rating-score {
+    color: #f0c14b;
+    font-weight: bold;
+    margin-right: 5px;
+}
+.product-rating .fa-star, .product-rating .fa-star-half-alt { color: #f0c14b; }
+.meta-divider {
+    width: 1px;
+    height: 20px;
+    background-color: #ddd;
+}
+.product-sold-count span, .product-reviews-count span {
+    font-weight: bold;
+}
+.product-price-section {
+    background-color: #fef6f5;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.current-price {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #fa2c99;
+}
+.product-shipping {
+    margin-bottom: 20px;
+    color: #333;
+}
+.product-shipping .fa-truck {
+    margin-right: 10px;
+    color: #555;
+}
+
+/* ตัวเลือกสินค้า (Variants) */
+.product-variants { margin-bottom: 20px; }
+.variant-label { font-weight: 600; display: block; margin-bottom: 10px; }
+.variant-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.variant-option {
+    display: inline-block;
+    position: relative;
+}
+.variant-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+.variant-option input[type="radio"] + span {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.variant-option input[type="radio"]:checked + span {
+    background-color: #fa2c99;
+    color: white;
+    border-color: #fa2c99;
+}
+
+/* จำนวนสินค้า */
+.product-quantity { display: flex; align-items: center; margin-bottom: 25px; }
+.quantity-label { font-weight: 600; margin-right: 15px; }
+.quantity-selector { display: flex; align-items: center; border: 1px solid #ccc; border-radius: 8px; }
+.quantity-selector button {
+    border: none;
+    background: #f0f0f0;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.quantity-selector button:first-child { border-radius: 7px 0 0 7px; }
+.quantity-selector button:last-child { border-radius: 0 7px 7px 0; }
+.quantity-selector input[type="number"] {
+    width: 60px;
+    height: 40px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    font-size: 1.1rem;
+    -moz-appearance: textfield; /* ซ่อนลูกศรใน Firefox */
+}
+.quantity-selector input::-webkit-outer-spin-button,
+.quantity-selector input::-webkit-inner-spin-button {
+  -webkit-appearance: none; /* ซ่อนลูกศรใน Chrome, Safari */
+  margin: 0;
+}
+
+/* ปุ่มกด */
+.product-actions { display: flex; gap: 15px; }
+.btn {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: 2px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+.btn-add-to-cart {
+    background-color: #fef3e7;
+    border-color: #fe8e00;
+    color: #fe8e00;
+}
+.btn-add-to-cart:hover {
+    background-color: #fe8e00;
+    color: white;
+}
+.btn-buy-now {
+    background-color: #fa2c99;
+    border-color: #fa2c99;
+    color: white;
+}
+.btn-buy-now:hover {
+    background-color: #d1207f;
+    border-color: #d1207f;
+}
+/* product_detail.css (ส่วนที่เพิ่มเข้ามา) */
+
+/* =========================================
+   7. กล่องข้อมูลผู้ขาย
+   ========================================= */
+.seller-info-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; /* ทำให้ไม่ล้นจอเล็ก */
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 30px; /* ระยะห่างจากกล่องสินค้า */
+    border: 1px solid #f0f0f0;
+    gap: 20px; /* เพิ่มระยะห่างระหว่าง profile และ stats */
+}
+
+.seller-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.seller-profile img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #eee;
+}
+
+.seller-name-status {
+    display: flex;
+    flex-direction: column;
+}
+
+.seller-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.seller-last-seen {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+.seller-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 30px;
+    border-left: 1px solid #f0f0f0;
+}
+
+/* คอลัมน์แรกไม่ต้องมีเส้นกั้น */
+.stat-item:first-child {
+    border-left: none;
+    padding-left: 0;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fa2c99;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+}
+/* =========================================
+   8. Responsive Design (สำหรับหน้าจอเล็ก)
+   ========================================= */
+
+/* เมื่อความกว้างหน้าจอน้อยกว่าหรือเท่ากับ 800px */
+@media (max-width: 800px) {
+    .product-detail-container {
+        /* เปลี่ยนจาก 2 คอลัมน์ เป็น 1 คอลัมน์ */
+        grid-template-columns: 1fr;
+        
+        /* ลดระยะห่างและ padding สำหรับมือถือ */
+        gap: 20px;
+        padding: 1rem;
+    }
+
+    .product-info-details h1 {
+        font-size: 1.5rem; /* ลดขนาดหัวข้อเล็กน้อย */
+    }
+
+    .current-price {
+        font-size: 2rem; /* ลดขนาดราคาเล็กน้อย */
+    }
+
+    .product-actions {
+        flex-direction: column; /* ทำให้ปุ่ม "เพิ่มลงรถเข็น" และ "ซื้อเลย" เรียงกันแนวตั้ง */
+    }
+}
+/* =========================================
+   9. กล่องรายละเอียดสินค้า
+   ========================================= */
+.product-description-section {
+    background-color: #fff;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 30px;
+    border: 1px solid #f0f0f0;
+}
+
+.product-description-section h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.product-description-section p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.8; /* เพิ่มระยะห่างระหว่างบรรทัดให้อ่านง่าย */
+    white-space: pre-wrap; /* ทำให้การเว้นวรรคและการขึ้นบรรทัดใหม่แสดงผลถูกต้อง */
+    margin: 0;
+}
+/* =========================================
+   10. กล่องรีวิวสินค้า
+   ========================================= */
+.product-reviews-section {
+    background-color: #fff;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 30px;
+    border: 1px solid #f0f0f0;
+}
+
+.product-reviews-section h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+}
+
+.reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #fef6f5;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #fae0f0;
+}
+
+.summary-score {
+    display: flex;
+    align-items: baseline;
+}
+.summary-score .score {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fa2c99;
+}
+.summary-score .out-of {
+    font-size: 1rem;
+    color: #666;
+    margin-left: 5px;
+}
+
+.summary-stars .fa-star {
+    font-size: 1.2rem;
+    color: #f0c14b;
+}
+
+.total-reviews {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.review-list {
+    margin-top: 25px;
+}
+
+.no-reviews-placeholder {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #aaa;
+}
+.no-reviews-placeholder .fa-comments {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+.no-reviews-placeholder p {
+    font-size: 1.1rem;
+    color: #888;
+    margin: 0 0 5px 0;
+}
+.no-reviews-placeholder span {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+/* =========================================
+   11. ส่วนสินค้าที่คุณอาจชอบ
+   ========================================= */
+.related-products-section {
+    margin-top: 40px;
+}
+
+.related-products-section h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+}
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 200px); 
+    justify-content: center;
+    gap: 20px;
+}
+#product-list,
+#related-product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 200px); 
+    justify-content: center;
+    gap: 20px;
+}
+@media (max-width: 444px) {
+    #product-list {
+        grid-template-columns: repeat(2, 150px);
+        /* ... */
+    }
+}
+@media (max-width: 444px) {
+    #product-list,
+    #related-product-list {
+        grid-template-columns: repeat(2, 150px);
+        /* ... */
+    }
+}
+@media (max-width: 340px) {
+        #product-list,
+    #related-product-list {
+        grid-template-columns: repeat(2, 125px);
+        gap: 10px;
+        justify-content: center; /* <<<<<<<<<<<<<<< เพิ่มบรรทัดนี้ */
+    }
+        .product-card {
+            width: 125px;
+            height: 245px;
+        }
+        .product-card img {
+            height: 125px;
+        }
+        .product-info {
+            padding: 3px 5px;
+        }
+        .product-info h3 {
+            font-size: 0.85rem;
+            min-height: 38px;
+        }
+        .product-info p {
+            font-size: 0.75rem;
+        }
+        .product-info p:nth-of-type(2) { /* ราคา */
+            font-size: 0.85rem;
+        }
+}

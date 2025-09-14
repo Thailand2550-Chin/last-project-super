@@ -1,0 +1,401 @@
+/* sign_and_login_admin.css — Hacker/Matrix Theme */
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+
+:root{
+  --bg1:#000000;
+  --bg2:#050505;
+  --text:#e6ffe6;
+  --muted:#7affb2;
+  --hack:#00ff88;         /* neon green */
+  --hack-2:#00ffa6;
+  --ok:#00ff88;
+  --err:#ff4d4d;
+  --card: rgba(0,255,136,.06);
+  --card-border: rgba(0,255,136,.25);
+  --shadow: 0 10px 40px rgba(0, 255, 136, .12), inset 0 1px 0 rgba(0,255,136,.12);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+body{
+  margin:0;
+  color:var(--text);
+  background: #000;                  /* base black (canvas will sit behind) */
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial;
+  overflow-x:hidden;
+}
+
+/* Matrix canvas background */
+#matrix-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:#000;
+}
+
+/* Optional fine noise over canvas */
+.bg-noise{
+  position:fixed; inset:0; pointer-events:none;
+  background-image: radial-gradient(rgba(0,255,136,.06) 1px, transparent 1px);
+  background-size: 2px 2px;
+  opacity:.07; z-index:-1;
+}
+
+/* Card/Wrapper */
+.wrap{
+  max-width: 560px;
+  margin: min(8vh,80px) auto;
+  background: linear-gradient(180deg, rgba(0,255,136,.10), rgba(0,255,136,.05));
+  border:1px solid var(--card-border);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  transform-style: preserve-3d;
+  transition: transform .5s ease, box-shadow .5s ease, border-color .3s ease;
+}
+@media (pointer:fine){
+  .wrap:hover{
+    transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-2px);
+    box-shadow: 0 18px 60px rgba(0,255,136,.22), 0 8px 24px rgba(0,255,136,.18);
+    border-color: rgba(0,255,136,.45);
+  }
+}
+
+/* Tabs */
+.tabs{
+  display:flex;
+  background: rgba(0,255,136,.06);
+  border-bottom:1px solid var(--card-border);
+}
+.tab{
+  flex:1; text-align:center; padding:14px 10px; cursor:pointer;
+  font-weight:600; color:var(--muted); user-select:none;
+  transition: color .25s ease, background .25s ease, text-shadow .25s ease;
+  font-family: "Share Tech Mono", monospace;
+  letter-spacing:.4px;
+}
+.tab:hover{ color:#c7ffd9; background: rgba(0,255,136,.06); }
+.tab.active{ color:#ffffff; text-shadow:0 0 8px rgba(0,255,136,.45); position:relative; }
+.tab.active::after{
+  content:"";
+  position:absolute; left:14%; right:14%; bottom:0; height:3px; border-radius:3px 3px 0 0;
+  background: linear-gradient(90deg, var(--hack), var(--hack-2));
+  box-shadow: 0 0 10px rgba(0,255,136,.6), 0 0 20px rgba(0,255,136,.3);
+}
+
+/* Content */
+.content{ padding:22px 22px 26px; }
+.msg{
+  margin-bottom:14px; padding:12px 14px;
+  border-radius:12px; border:1px solid rgba(0,255,136,.25);
+  background: rgba(0,255,136,.08);
+  font-family: "Share Tech Mono", monospace;
+}
+.msg.ok{
+  background: rgba(0,255,136,.12);
+  border-color: rgba(0,255,136,.45);
+  box-shadow: 0 0 14px rgba(0,255,136,.25);
+}
+.msg.err{
+  background: rgba(255,77,77,.08);
+  border-color: rgba(255,77,77,.35);
+  box-shadow: 0 0 12px rgba(255,77,77,.18);
+}
+
+/* Form */
+form .field{ display:flex; flex-direction:column; gap:8px; margin:12px 0; }
+form label{
+  font-size:13px; color: #b8ffd2; letter-spacing:.3px;
+  font-family: "Share Tech Mono", monospace;
+}
+form input{
+  padding:12px 13px;
+  border-radius:12px;
+  border:1px solid rgba(0,255,136,.25);
+  background: rgba(0,0,0,.6);
+  color:#d9ffe9;
+  outline:none;
+  transition: border .2s ease, box-shadow .2s ease, transform .08s ease, background .2s ease;
+  box-shadow: inset 0 0 0 1px rgba(0,255,136,.12);
+  font-family: "Share Tech Mono", monospace;
+}
+form input::placeholder{ color: rgba(0,255,136,.55); }
+form input:focus{
+  border-color: rgba(0,255,136,.8);
+  box-shadow:
+    0 0 0 4px rgba(0,255,136,.18),
+    0 10px 24px rgba(0,255,136,.20);
+  transform: translateY(-1px);
+  background: rgba(0,0,0,.75);
+}
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (max-width:560px){ .two{ grid-template-columns:1fr; } }
+.hint{ font-size:12px; color:#8affc0; }
+
+/* Button */
+.btn{
+  width:100%; padding:13px 14px; border:0; border-radius:12px;
+  color:#001b0d; font-weight:800; letter-spacing:.6px; cursor:pointer;
+  background: linear-gradient(135deg, #00ff88, #00ffa6);
+  box-shadow: 0 14px 36px rgba(0,255,136,.28), 0 6px 18px rgba(0,255,136,.22), inset 0 0 12px rgba(255,255,255,.12);
+  position:relative; overflow:hidden;
+  transition: transform .12s ease, box-shadow .25s ease, filter .25s ease;
+  text-transform: uppercase;
+  font-family: "Share Tech Mono", monospace;
+}
+.btn::before{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(140px 70px at -20% 50%, rgba(255,255,255,.35), transparent 55%),
+    linear-gradient(120deg, transparent 0%, rgba(255,255,255,.16) 35%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform .9s ease;
+  mix-blend-mode: screen;
+}
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow:
+    0 20px 44px rgba(0,255,136,.35),
+    0 10px 24px rgba(0,255,136,.32),
+    inset 0 0 16px rgba(255,255,255,.14);
+  filter: brightness(1.03);
+}
+.btn:hover::before{ transform: translateX(0%); }
+.btn:active{ transform: translateY(0); }
+
+/* Focus ring */
+.tab:focus-visible, .btn:focus-visible, input:focus-visible{
+  outline: 3px solid rgba(0,255,136,.7);
+  outline-offset: 2px;
+  border-radius:12px;
+}
+
+/* Small util */
+.hidden{ display:none !important; }
+/* === Switch FX: Neon sweep + flash + shake + particles === */
+
+/* สถานะระหว่างเปลี่ยนแท็บ: ใส่แอนิเมชันเขย่า/3D */
+.wrap.switching{
+  animation: shock 600ms cubic-bezier(.2,.75,.25,1);
+}
+@keyframes shock{
+  0%,100%{ transform: perspective(1000px) rotateX(0) rotateY(0) translateY(0) }
+  30%{ transform: perspective(1000px) rotateX(4deg) rotateY(-7deg) translateY(-2px) }
+  60%{ transform: perspective(1000px) rotateX(-3deg) rotateY(6deg) }
+}
+
+/* แสงแฟลชวงกลม */
+.wrap.switching::before{
+  content:"";
+  position:absolute; inset:-40%;
+  background: radial-gradient(circle, rgba(0,255,136,.28), rgba(0,255,136,.14) 35%, transparent 60%);
+  filter: blur(12px);
+  animation: flash 520ms ease-out forwards;
+  pointer-events:none;
+}
+@keyframes flash{ 0%{opacity:0} 12%{opacity:.95} 100%{opacity:0} }
+
+/* เส้นสแกนไลน์พุ่งผ่านการ์ด */
+.wrap.switching::after{
+  content:"";
+  position:absolute; left:-20%; right:-20%; height:3px; top:50%;
+  background: linear-gradient(90deg, transparent, rgba(0,255,136,.9), transparent);
+  box-shadow: 0 0 18px rgba(0,255,136,.55);
+  filter: blur(.4px);
+  animation: sweep 520ms cubic-bezier(.2,.75,.25,1) forwards;
+  pointer-events:none;
+}
+@keyframes sweep{
+  0%{ transform: translateY(-80px) rotate(0.6deg); opacity:.0 }
+  25%{ opacity:1 }
+  100%{ transform: translateY(120px) rotate(0.6deg); opacity:0 }
+}
+
+/* แบบตัวหนังสือกระพริบ/กึ่ง glitch ตอนแท็บ active */
+.tab.active{
+  text-shadow: 0 0 8px rgba(0,255,136,.45), 0 0 18px rgba(0,255,136,.25);
+  animation: tabglow 600ms ease-out;
+}
+@keyframes tabglow{
+  0%{ text-shadow: 0 0 0 rgba(0,255,136,0) }
+  35%{ text-shadow: 0 0 10px rgba(0,255,136,.55), 0 0 22px rgba(0,255,136,.35) }
+  100%{ text-shadow: 0 0 8px rgba(0,255,136,.45), 0 0 18px rgba(0,255,136,.25) }
+}
+
+/* ฟอร์มใหม่ที่เพิ่งแสดง ให้เด้งนุ่ม ๆ */
+.pop-in{
+  animation: popin .45s cubic-bezier(.22,.75,.24,1) both;
+  filter: drop-shadow(0 10px 30px rgba(0,255,136,.15));
+}
+@keyframes popin{
+  0%{ opacity:0; transform: translateY(10px) scale(.98) }
+  100%{ opacity:1; transform: translateY(0) scale(1) }
+}
+
+/* อนุภาคตัวเลขสีเขียวกระจาย */
+.bit{
+  position: fixed;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 14px;
+  line-height: 1;
+  color: #00ff88;
+  pointer-events: none;
+  opacity: .95;
+  text-shadow: 0 0 8px rgba(0,255,136,.65), 0 0 18px rgba(0,255,136,.35);
+  animation: bit-burst 900ms ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes bit-burst{
+  0%{ transform: translate(0,0) scale(1); opacity:1 }
+  100%{ transform: translate(var(--dx, 0px), var(--dy, -60px)) scale(.85); opacity:0 }
+}
+/* === Matrix Glitch FX (stutter) === */
+#matrix-bg{
+  transition: transform 120ms ease, filter 120ms ease;
+  will-change: transform, filter;
+}
+#matrix-bg.is-glitch{
+  transform: translateX(var(--gx, 0)) skewX(var(--gs, 0));
+  filter: contrast(1.6) brightness(1.15) saturate(1.2);
+}
+
+/* เส้นสแกน/แถบกะพริบชั่วขณะตอน glitch */
+.glitch-bars{
+  position: fixed; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,255,136,.18) 0 2px,
+      transparent 2px 6px
+    ),
+    linear-gradient(0deg, rgba(0,255,136,.12), transparent 40%, rgba(0,255,136,.12));
+  mix-blend-mode: screen;
+  animation: bars-flick 320ms steps(2, end) forwards;
+}
+@keyframes bars-flick{
+  0%   { opacity: 0; }
+  10%  { opacity: .9; transform: translateY(-2px); }
+  55%  { opacity: .35; transform: translateY(1px); }
+  100% { opacity: 0; }
+}
+/* === HEAVY HACK/GLITCH FX ===================================== */
+
+/* กลไกสั่น/บิด/เพี้ยนสีที่ canvas */
+#matrix-bg{
+  transition: transform 120ms ease, filter 120ms ease;
+  will-change: transform, filter;
+}
+#matrix-bg.is-glitch{
+  /* เขียวจัด + เพี้ยนสีทั้งจอ */
+  filter:
+    hue-rotate(160deg)
+    invert(0.08)
+    contrast(2.0)
+    saturate(2.2)
+    brightness(1.18);
+  transform:
+    translateX(var(--gx,0))
+    translateY(var(--gy,0))
+    skewX(var(--gsx, 0))
+    skewY(var(--gsy, 0))
+    scale(1.02);
+}
+#matrix-bg.pixelate{
+  image-rendering: pixelated;
+}
+
+/* แถบสแกน/สัญญาณรบกวนพุ่งผ่านหน้าจอ */
+.glitch-bars{
+  position: fixed; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,255,136,.22) 0 2px,
+      transparent 2px 6px
+    ),
+    linear-gradient(0deg, rgba(0,255,136,.18), transparent 40%, rgba(0,255,136,.18));
+  mix-blend-mode: screen;
+  animation: bars-flick 420ms steps(2, end) forwards;
+}
+@keyframes bars-flick{
+  0%   { opacity: 0;   transform: translateY(-8px); }
+  10%  { opacity: .95; transform: translateY(-2px); }
+  55%  { opacity: .35; transform: translateY( 1px); }
+  100% { opacity: 0;   transform: translateY( 8px); }
+}
+
+/* แฟลชเขียวนีออนชั่วขณะ */
+.glitch-flash{
+  position: fixed; inset: -10%; z-index: 3; pointer-events:none;
+  background: radial-gradient(circle at 50% 50%, rgba(0,255,136,.35), rgba(0,255,136,.15) 35%, transparent 65%);
+  filter: blur(10px);
+  animation: flash-pop 360ms ease-out forwards;
+}
+@keyframes flash-pop{
+  0%{ opacity: 0; transform: scale(.9) }
+  20%{ opacity: .95; transform: scale(1) }
+  100%{ opacity: 0; transform: scale(1.1) }
+}
+
+/* RGB split overlay (ขอบแดง/ฟ้าแตกเลเยอร์) */
+.rgb-chroma,
+.rgb-chroma::before,
+.rgb-chroma::after{
+  position: fixed; inset:0; pointer-events:none; content:"";
+}
+.rgb-chroma{ z-index: 2; }
+.rgb-chroma::before{
+  mix-blend-mode: screen;
+  background: rgba(255,0,0,.18);
+  transform: translateX(-2px);
+  filter: blur(.6px);
+  animation: chroma-left 420ms ease-out forwards;
+}
+.rgb-chroma::after{
+  mix-blend-mode: screen;
+  background: rgba(0,255,255,.18);
+  transform: translateX( 2px);
+  filter: blur(.6px);
+  animation: chroma-right 420ms ease-out forwards;
+}
+@keyframes chroma-left{
+  0%{ opacity:.0; transform: translateX(-6px) }
+  25%{ opacity:.9 }
+  100%{ opacity:0; transform: translateX(0) }
+}
+@keyframes chroma-right{
+  0%{ opacity:.0; transform: translateX(6px) }
+  25%{ opacity:.9 }
+  100%{ opacity:0; transform: translateX(0) }
+}
+
+/* เขย่าการ์ด/เนื้อหาให้อลังการ */
+.wrap.switching{
+  animation: shock 520ms cubic-bezier(.2,.75,.25,1);
+}
+@keyframes shock{
+  0%,100%{ transform: perspective(1000px) rotateX(0) rotateY(0) translateY(0) }
+  30%{ transform: perspective(1000px) rotateX(4deg) rotateY(-7deg) translateY(-2px) }
+  60%{ transform: perspective(1000px) rotateX(-3deg) rotateY(6deg) }
+}
+
+/* อนุภาคตัวเลข 0/1 แตกกระจาย */
+.bit{
+  position: fixed; z-index: 4;
+  font-family: "Share Tech Mono", monospace;
+  font-size: 14px; line-height: 1;
+  color: #00ff88; pointer-events: none; opacity: .95;
+  text-shadow: 0 0 8px rgba(0,255,136,.65), 0 0 18px rgba(0,255,136,.35);
+  animation: bit-burst 900ms ease-out forwards;
+  will-change: transform, opacity;
+}
+@keyframes bit-burst{
+  0%{ transform: translate(0,0) scale(1); opacity:1 }
+  100%{ transform: translate(var(--dx, 0px), var(--dy, -80px)) scale(.85); opacity:0 }
+}
